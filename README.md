@@ -27,7 +27,7 @@ Everything is seeded; GPU sums can differ from CPU sums at about 1e-5. Quick-dem
 | `src/decoder.py`, `src/optimise.py` | 5 NSGA-II and fitness: 277-gene chromosome and decoder, greedy path, baselines, hypervolume |
 | `src/bound.py` | 6 Bound scorer: exact max-flow redistribution (optimistic bound, audit only) |
 | `src/stats.py`, `e4_run.py`, `e4_analyse.py` | 7 Evaluation: 30-seed comparison, Mann-Whitney U, A12, Holm |
-| `src/decision.py`, `final_run.py` | 8 Decision output: spend levels, knee, held-out scoring, plots |
+| `src/decision.py`, `final_run.py` | 8 Plan selection: compromise plan (closest to the ideal point after normalising each objective), spend levels, held-out scoring, plots |
 | `src/world.py` | shared set-up: data -> demand model -> scenario factory |
 | `config.py` | every setting in one place |
 | `tests/` | 52 tests: simulator, decoder (including the worked example), optimiser, ML, scenarios, stats, bound, decision |
@@ -49,3 +49,17 @@ Everything is seeded; GPU sums can differ from CPU sums at about 1e-5. Quick-dem
 | `pipeline.py`, `scen_run.py`, `ml_run.py`, `dev_run.py` | development scripts (earlier slices of the pipeline) | minutes |
 
 Run the single-experiment scripts from this folder (`python e9_run.py`, etc.); each writes into `results/`.
+
+## Report figures and visualisations
+- `figures/report/`: Figures 1–3 of the report (system overview, modular architecture, chromosome decoding).
+- `figures/`: Pareto front, map and convergence plot from the full run.
+- `viz/`: the Kaggle cells that drew the simulator replays, NSGA-II evolution and dashboards used for Figures 4–8 (see `viz/README.md`).
+
+## Headline result (full settings, seed 0)
+Recommended plan: 737 new ports in 34 zones (cost 1,247 port-equivalents, 42% of the 1,753-port allowance).
+On held-out January–February 2023 days scaled by growth, simulated mean shortage fell by 58.9% and worst-10%-day shortage (CVaR) by 62.2% against no expansion.
+Seeded NSGA-II beat greedy, proportional, random and unseeded search on hypervolume over 30 seeds.
+
+## Use of AI tools
+Claude (Anthropic) and ChatGPT (OpenAI) were used during this coursework, as acknowledged in the report. Some commits were made through Claude Code and list Claude as a co-author.
+
